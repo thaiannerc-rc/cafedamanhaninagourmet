@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nina Gourmet · Café da Manhã</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fdf8f0;
+            font-family: 'Segoe UI', 'Poppins', Roboto, system-ui, sans-serif;
+            padding: 20px;
+            color: #3a2c23;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f3e5d2;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #4e6b3c;
+        }
+        .logo span {
+            font-size: 1rem;
+            color: #b97f44;
+            background: #fef1e0;
+            padding: 4px 12px;
+            border-radius: 60px;
+        }
+        .badge {
+            background: #4e6b3c20;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+        }
+
+        .controle {
+            background: #fef6eb;
+            padding: 16px 20px;
+            border-radius: 32px;
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #7e5a3a;
+        }
+        .input-group input {
+            font-size: 1.2rem;
+            padding: 8px 12px;
+            border-radius: 28px;
+            border: 1px solid #e2cfb3;
+            font-weight: bold;
+            text-align: center;
+        }
+        #qtdePessoas {
+            width: 130px;
+            font-size: 1.6rem;
+        }
+        #dataReserva {
+            width: 170px;
+        }
+        .resumo-box {
+            background: #4e6b3c;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+        }
+        .btn-imprimir {
+            background: #b87c3a;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .btn-imprimir:hover {
+            background: #9b622c;
+        }
+
+        .categoria-card {
+            margin-top: 28px;
+        }
+        .categoria-titulo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #4e6b3c;
+            border-left: 5px solid #e7b874;
+            padding-left: 14px;
+            margin-bottom: 14px;
+        }
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .item-card {
+            background: #ffffff;
+            border: 1px solid #efe2d0;
+            border-radius: 20px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .item-nome {
+            font-weight: 500;
+            font-size: 0.85rem;
+            flex: 2;
+            min-width: 140px;
+        }
+        .item-unidade {
+            font-size: 0.7rem;
+            color: #a48156;
+            background: #faf1e6;
+            padding: 3px 8px;
+            border-radius: 30px;
+            margin: 0 6px;
+        }
+        .item-qtd {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #2f5a3a;
+            background: #eff7e8;
+            padding: 5px 12px;
+            border-radius: 40px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #b5956e;
+            border-top: 1px solid #f0e2d0;
+            padding-top: 20px;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 1.2cm;
+            }
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .controle .btn-imprimir, .btn-imprimir, .controle, .header .badge, footer, .grid-items, .item-card, .categoria-card {
+                display: none;
+            }
+            .print-layout {
+                display: block !important;
+            }
+            .print-header {
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #4e6b3c;
+                padding-bottom: 10px;
+            }
+            .print-header h2 {
+                font-size: 18pt;
+                color: #4e6b3c;
+                margin-bottom: 5px;
+            }
+            .print-header p {
+                font-size: 11pt;
+                color: #5a4a2a;
+            }
+            .print-dois-colunas {
+                column-count: 2;
+                column-gap: 30px;
+                column-rule: 1px solid #e0d4c0;
+            }
+            .print-categoria {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            .print-categoria-titulo {
+                font-size: 12pt;
+                font-weight: bold;
+                color: #b87c3a;
+                border-left: 4px solid #b87c3a;
+                padding-left: 8px;
+                margin: 10px 0 8px 0;
+            }
+            .print-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                padding: 4px 0;
+                border-bottom: 1px dashed #f0e2d0;
+                font-size: 10pt;
+            }
+            .print-item-nome {
+                font-weight: normal;
+            }
+            .print-item-qtd {
+                font-weight: bold;
+                color: #2f5a3a;
+                white-space: nowrap;
+                margin-left: 10px;
+            }
+            .print-footer {
+                margin-top: 25px;
+                font-size: 8pt;
+                text-align: center;
+                color: #b5956e;
+                border-top: 1px solid #f0e2d0;
+                padding-top: 10px;
+                column-span: all;
+            }
+        }
+        .print-layout {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1>🍓 Nina Gourmet</h1>
+            <span>☕ café da manhã</span>
+        </div>
+        <div class="badge">🍴 produção · ⚠️ alergênicos</div>
+    </div>
+
+    <div class="controle">
+        <div class="input-group">
+            <label>👥 Número de pessoas</label>
+            <input type="number" id="qtdePessoas" value="100" step="10" min="10">
+        </div>
+        <div class="input-group">
+            <label>📅 Data do evento</label>
+            <input type="date" id="dataReserva" value="2026-07-13">
+        </div>
+        <div class="resumo-box" id="resumoPessoas">🧑‍🍳 100 pessoas</div>
+        <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF cozinha</button>
+    </div>
+
+    <div id="cardsContainer"></div>
+    <div id="printStructure" class="print-layout"></div>
+
+    <footer>
+        ✅ Todos os alimentos com placa de identificação (lactose, glúten, ovo, castanhas, frutos-do-mar)<br>
+        ✅ Nada frito (exceto indicado) • Copos louça/vidro • Alvará sanitário incluso
+    </footer>
+</div>
+
+<script>
+    const FATIAS_POR_BOLO = 20;
+
+    const cardapio = [
+        // Frios (g)
+        { nome: "🥓 Peito de Peru", categoria: "Frios", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🧀 Queijo Minas", categoria: "Frios", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🍖 Presunto", categoria: "Frios", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🧀 Queijo Prato", categoria: "Frios", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🧀 Mussarela", categoria: "Frios", unidadeBase: "g", basePorPessoa: 20 },
+        // Sanduíches
+        { nome: "🥪 Sanduíche tipo 1", categoria: "Sanduíches", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🥪 Sanduíche tipo 2", categoria: "Sanduíches", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🥖 Sanduíche de pão a metro", categoria: "Sanduíches", unidadeBase: "un", basePorPessoa: 1 },
+        // Doces
+        { nome: "🍮 Doce de copinho tipo 1", categoria: "Doces", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🍮 Doce de copinho tipo 2", categoria: "Doces", unidadeBase: "un", basePorPessoa: 0.5 },
+        // Pães
+        { nome: "🥖 Pães variados", categoria: "Pães", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🍞 Torrada natural/integral", categoria: "Pães", unidadeBase: "pacote (25 pax)", basePorPessoa: 0.04 },
+        // Pastas - agora 20g por pessoa (corrigido)
+        { nome: "🥑 Pasta 1", categoria: "Pastas", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🥑 Pasta 2", categoria: "Pastas", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🥑 Pasta 3", categoria: "Pastas", unidadeBase: "g", basePorPessoa: 20 },
+        // Geleias
+        { nome: "🍓 Geleia 1", categoria: "Geleias", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        { nome: "🍇 Geleia 2", categoria: "Geleias", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        { nome: "🧀 Requeijão", categoria: "Pastas", unidadeBase: "pote (25 pax)", basePorPessoa: 0.04 },
+        { nome: "🧈 Margarina", categoria: "Pastas", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        // Frutas
+        { nome: "🍉 Salada de fruta", categoria: "Frutas", unidadeBase: "g", basePorPessoa: 100 },
+        { nome: "🍍 Fruta laminada", categoria: "Frutas", unidadeBase: "g", basePorPessoa: 100 },
+        { nome: "🌾 Granola", categoria: "Acompanhamentos", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        { nome: "🍯 Mel", categoria: "Acompanhamentos", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        { nome: "🥛 Iogurte", categoria: "Bebidas", unidadeBase: "ml", basePorPessoa: 200 },
+        // Bolos
+        { nome: "🍰 Bolo 1", categoria: "Bolos", unidadeBase: "fatias", basePorPessoa: 3, isBolo: true },
+        { nome: "🍰 Bolo 2", categoria: "Bolos", unidadeBase: "fatias", basePorPessoa: 3, isBolo: true },
+        { nome: "🍰 Bolo 3", categoria: "Bolos", unidadeBase: "fatias", basePorPessoa: 3, isBolo: true },
+        { nome: "🍰 Bolo 4", categoria: "Bolos", unidadeBase: "fatias", basePorPessoa: 3, isBolo: true },
+        // Quentes
+        { nome: "🍳 Ovos mexidos", categoria: "Quentes", unidadeBase: "g", basePorPessoa: 80 },
+        { nome: "🌭 Cachorro-quente", categoria: "Quentes", unidadeBase: "g", basePorPessoa: 80 },
+        { nome: "🍚 Couscous", categoria: "Quentes", unidadeBase: "g", basePorPessoa: 50 },
+        // Fritos
+        { nome: "🍗 Salgado frito 1", categoria: "Fritos", unidadeBase: "un", basePorPessoa: 1.5 },
+        { nome: "🍗 Salgado frito 2", categoria: "Fritos", unidadeBase: "un", basePorPessoa: 1.5 },
+        { nome: "🍗 Salgado frito 3", categoria: "Fritos", unidadeBase: "un", basePorPessoa: 1.5 },
+        { nome: "🍗 Salgado frito 4", categoria: "Fritos", unidadeBase: "un", basePorPessoa: 1.5 },
+        // Assados
+        { nome: "🥟 Salgado assado 1", categoria: "Assados", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🥟 Salgado assado 2", categoria: "Assados", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🥟 Salgado assado 3", categoria: "Assados", unidadeBase: "un", basePorPessoa: 1 },
+        { nome: "🥟 Salgado assado 4", categoria: "Assados", unidadeBase: "un", basePorPessoa: 1 },
+        // Caldas
+        { nome: "🍓 Calda de morango", categoria: "Caldas", unidadeBase: "g", basePorPessoa: 20 },
+        { nome: "🍫 Calda de chocolate", categoria: "Caldas", unidadeBase: "g", basePorPessoa: 20 },
+        // Bebidas quentes
+        { nome: "☕ Café", categoria: "Bebidas quentes", unidadeBase: "ml", basePorPessoa: 100 },
+        { nome: "🥛 Leite", categoria: "Bebidas quentes", unidadeBase: "ml", basePorPessoa: 50 },
+        { nome: "🍫 Chocolate em pó", categoria: "Bebidas quentes", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        { nome: "☕ Cappuccino em pó", categoria: "Bebidas quentes", unidadeBase: "pote (50 pax)", basePorPessoa: 0.02 },
+        // Águas e sucos
+        { nome: "💧 Água saborizada", categoria: "Águas", unidadeBase: "ml", basePorPessoa: 70 },
+        { nome: "💧 Água mineral", categoria: "Águas", unidadeBase: "ml", basePorPessoa: 70 },
+        { nome: "🧃 Suco 1", categoria: "Sucos", unidadeBase: "ml", basePorPessoa: 70 },
+        { nome: "🧃 Suco 2", categoria: "Sucos", unidadeBase: "ml", basePorPessoa: 70 },
+        { nome: "🧃 Suco 3", categoria: "Sucos", unidadeBase: "ml", basePorPessoa: 70 },
+        // Cascata
+        { nome: "🍓 Morango (cascata)", categoria: "Cascata", unidadeBase: "g", basePorPessoa: 50 },
+        { nome: "🍇 Uva (cascata)", categoria: "Cascata", unidadeBase: "caixa (25 pax)", basePorPessoa: 0.04 }
+    ];
+
+    function formatarQuantidadeTotal(valor, unidadeBase, isBolo = false) {
+        if (isBolo) {
+            const totalFatias = valor;
+            const numeroBolos = Math.ceil(totalFatias / FATIAS_POR_BOLO);
+            return `${numeroBolos} bolo${numeroBolos !== 1 ? 's' : ''}`;
+        }
+        if (unidadeBase.includes("pote") || unidadeBase.includes("pacote") || unidadeBase.includes("caixa")) {
+            let nomeUnidade = unidadeBase.split(" ")[0];
+            let valorArredondado = Math.round(valor * 10) / 10;
+            if (valorArredondado === 1) return `${valorArredondado} ${nomeUnidade}`;
+            return `${valorArredondado} ${nomeUnidade}s`;
+        }
+        if (unidadeBase === "g") {
+            if (valor >= 1000) return `${(valor / 1000).toFixed(1)} kg`;
+            return `${Math.round(valor)} g`;
+        }
+        if (unidadeBase === "ml") {
+            if (valor >= 1000) return `${(valor / 1000).toFixed(1)} L`;
+            return `${Math.round(valor)} ml`;
+        }
+        if (unidadeBase === "un") {
+            let arredondado = Math.round(valor * 10) / 10;
+            if (arredondado === Math.floor(arredondado)) return `${arredondado} un`;
+            return `${arredondado} un`;
+        }
+        if (unidadeBase === "fatias") {
+            return `${Math.round(valor)} fatias`;
+        }
+        return `${valor} ${unidadeBase}`;
+    }
+
+    function formatarDataBrasil(dateString) {
+        if (!dateString) return "";
+        const partes = dateString.split("-");
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function atualizarTudo() {
+        let pessoas = parseInt(document.getElementById("qtdePessoas").value);
+        if (isNaN(pessoas) || pessoas < 1) pessoas = 1;
+        const data = document.getElementById("dataReserva").value;
+        const dataFormatada = formatarDataBrasil(data);
+        document.getElementById("resumoPessoas").innerHTML = `🧑‍🍳 ${pessoas} pessoa${pessoas !== 1 ? 's' : ''} · 📅 ${dataFormatada}`;
+
+        const grupos = {};
+        cardapio.forEach(item => {
+            if (!grupos[item.categoria]) grupos[item.categoria] = [];
+            grupos[item.categoria].push(item);
+        });
+        const container = document.getElementById("cardsContainer");
+        container.innerHTML = "";
+        const ordemCategorias = ["Frios", "Sanduíches", "Doces", "Pães", "Pastas", "Geleias", "Frutas", "Acompanhamentos", "Bolos", "Quentes", "Fritos", "Assados", "Caldas", "Bebidas quentes", "Águas", "Sucos", "Cascata", "Bebidas"];
+        
+        for (let cat of ordemCategorias) {
+            if (!grupos[cat]) continue;
+            const cardDiv = document.createElement("div");
+            cardDiv.className = "categoria-card";
+            cardDiv.innerHTML = `<div class="categoria-titulo">🍽️ ${cat}</div><div class="grid-items" id="grid-${cat.replace(/\s/g, '')}"></div>`;
+            container.appendChild(cardDiv);
+            const grid = cardDiv.querySelector(".grid-items");
+            grupos[cat].forEach(item => {
+                const total = item.basePorPessoa * pessoas;
+                let totalFormatado;
+                if (item.isBolo) {
+                    totalFormatado = formatarQuantidadeTotal(total, item.unidadeBase, true);
+                } else {
+                    totalFormatado = formatarQuantidadeTotal(total, item.unidadeBase);
+                }
+                const unidadeResumida = item.isBolo ? "bolo" : (item.unidadeBase.includes("pote") ? "pote" : (item.unidadeBase.includes("pacote") ? "pacote" : (item.unidadeBase === "g" ? "g/kg" : (item.unidadeBase === "ml" ? "ml/L" : item.unidadeBase))));
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.innerHTML = `
+                    <div class="item-nome">${item.nome}</div>
+                    <div class="item-unidade">${unidadeResumida}</div>
+                    <div class="item-qtd">🧾 ${totalFormatado}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        const printDiv = document.getElementById("printStructure");
+        let htmlPrint = `
+            <div class="print-layout">
+                <div class="print-header">
+                    <h2>🍓 Nina Gourmet</h2>
+                    <p>☕ Café da manhã · 📅 ${dataFormatada} · 👥 ${pessoas} pessoa${pessoas !== 1 ? 's' : ''}</p>
+                </div>
+                <div class="print-dois-colunas">
+        `;
+        for (let cat of ordemCategorias) {
+            if (!grupos[cat]) continue;
+            htmlPrint += `<div class="print-categoria">`;
+            htmlPrint += `<div class="print-categoria-titulo">🍽️ ${cat}</div>`;
+            grupos[cat].forEach(item => {
+                const total = item.basePorPessoa * pessoas;
+                let totalFormatado;
+                if (item.isBolo) {
+                    totalFormatado = formatarQuantidadeTotal(total, item.unidadeBase, true);
+                } else {
+                    totalFormatado = formatarQuantidadeTotal(total, item.unidadeBase);
+                }
+                htmlPrint += `
+                    <div class="print-item">
+                        <span class="print-item-nome">${item.nome}</span>
+                        <span class="print-item-qtd">${totalFormatado}</span>
+                    </div>
+                `;
+            });
+            htmlPrint += `</div>`;
+        }
+        htmlPrint += `
+                </div>
+                <div class="print-footer">
+                    ⚠️ Identificar alergênicos (lactose, glúten, ovo, castanhas, frutos-do-mar) | 🍴 Copos louça/vidro | 📄 Alvará sanitário incluso
+                </div>
+            </div>
+        `;
+        printDiv.innerHTML = htmlPrint;
+    }
+
+    document.getElementById("qtdePessoas").addEventListener("input", atualizarTudo);
+    document.getElementById("dataReserva").addEventListener("change", atualizarTudo);
+    atualizarTudo();
+</script>
+</body>
+</html>
